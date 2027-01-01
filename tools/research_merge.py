@@ -20,6 +20,7 @@ import datetime
 import glob
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -35,7 +36,7 @@ def norm(source):
 
 def source_path(source):
     """The host/path part of a source, with either scheme removed and the original case kept for file paths."""
-    return source.strip().rstrip("/").removeprefix("https://").removeprefix("http://")
+    return re.sub(r"^https?://", "", source.strip().rstrip("/"), flags=re.IGNORECASE)
 
 
 def load(folder):

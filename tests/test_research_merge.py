@@ -49,6 +49,13 @@ class ResearchMergeWindows(unittest.TestCase):
         self.assertEqual(rm.source_path("https://Example.com/Owner/Repo/"), "Example.com/Owner/Repo")
         self.assertEqual(rm.source_path("http://example.com/owner/repo"), "example.com/owner/repo")
 
+    def test_source_path_handles_mixed_case_schemes(self):
+        for scheme in ("HTTPS://", "hTtP://", "https://", ""):
+            value = scheme + "Example.com/Owner/Repo/"
+            with self.subTest(value=value):
+                self.assertEqual(rm.source_path(value), "Example.com/Owner/Repo")
+                self.assertEqual(rm.source_path(value).lower(), rm.norm(value))
+
     def test_load_reads_a_utf8_bom_file(self):
         with tempfile.TemporaryDirectory() as folder:
             payload = {"domain": "research", "projects": [], "utilities": []}
